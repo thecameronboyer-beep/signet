@@ -1,0 +1,23 @@
+# Android / Gradle
+.gradle/
+build/
+android/.gradle/
+android/build/
+android/app/build/
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+.local-dev/
+*.tsbuildinfo
+
+# Local IDE files
+.idea/
+*.iml
+local.properties
+.local-tools/
+
+# OS files
+Thumbs.db
+.DS_Store
