@@ -40,7 +40,7 @@ export const fontPresets: FontPreset[] = [
     id: "fredoka",
     label: "Fredoka",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/Fredoka.ttf",
+    sourcePath: "./assets/fonts/presets/Fredoka.ttf",
     weight: 600,
   },
   {
@@ -48,7 +48,7 @@ export const fontPresets: FontPreset[] = [
     id: "baloo2",
     label: "Baloo 2",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/Baloo2.ttf",
+    sourcePath: "./assets/fonts/presets/Baloo2.ttf",
     weight: 600,
   },
   {
@@ -56,7 +56,7 @@ export const fontPresets: FontPreset[] = [
     id: "dynapuff",
     label: "DynaPuff",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/DynaPuff.ttf",
+    sourcePath: "./assets/fonts/presets/DynaPuff.ttf",
     weight: 600,
   },
   {
@@ -64,7 +64,7 @@ export const fontPresets: FontPreset[] = [
     id: "bubblegumSans",
     label: "Bubblegum Sans",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/BubblegumSans-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/BubblegumSans-Regular.ttf",
     weight: 400,
   },
   {
@@ -72,7 +72,7 @@ export const fontPresets: FontPreset[] = [
     id: "sniglet",
     label: "Sniglet",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/Sniglet-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/Sniglet-Regular.ttf",
     weight: 400,
   },
   {
@@ -80,7 +80,7 @@ export const fontPresets: FontPreset[] = [
     id: "patrickHand",
     label: "Patrick Hand",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/PatrickHand-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/PatrickHand-Regular.ttf",
     weight: 400,
   },
   {
@@ -88,7 +88,7 @@ export const fontPresets: FontPreset[] = [
     id: "shortStack",
     label: "Short Stack",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/ShortStack-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/ShortStack-Regular.ttf",
     weight: 400,
   },
   {
@@ -96,7 +96,7 @@ export const fontPresets: FontPreset[] = [
     id: "schoolbell",
     label: "Schoolbell",
     license: "Apache-2.0",
-    sourcePath: "/assets/fonts/presets/Schoolbell-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/Schoolbell-Regular.ttf",
     weight: 400,
   },
   {
@@ -104,7 +104,7 @@ export const fontPresets: FontPreset[] = [
     id: "comicNeue",
     label: "Comic Neue",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/ComicNeue-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/ComicNeue-Regular.ttf",
     weight: 400,
   },
   {
@@ -112,7 +112,7 @@ export const fontPresets: FontPreset[] = [
     id: "cuteFont",
     label: "Cute Font",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/CuteFont-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/CuteFont-Regular.ttf",
     weight: 400,
   },
   {
@@ -120,7 +120,7 @@ export const fontPresets: FontPreset[] = [
     id: "singleDay",
     label: "Single Day",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/SingleDay-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/SingleDay-Regular.ttf",
     weight: 400,
   },
   {
@@ -128,7 +128,7 @@ export const fontPresets: FontPreset[] = [
     id: "gaegu",
     label: "Gaegu",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/Gaegu-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/Gaegu-Regular.ttf",
     weight: 400,
   },
   {
@@ -136,7 +136,7 @@ export const fontPresets: FontPreset[] = [
     id: "cedarvilleCursive",
     label: "Cedarville Cursive",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/Cedarville-Cursive.ttf",
+    sourcePath: "./assets/fonts/presets/Cedarville-Cursive.ttf",
     weight: 400,
   },
   {
@@ -144,7 +144,7 @@ export const fontPresets: FontPreset[] = [
     id: "imFellEnglish",
     label: "IM Fell English",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/IMFellEnglish-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/IMFellEnglish-Regular.ttf",
     weight: 400,
   },
   {
@@ -152,7 +152,7 @@ export const fontPresets: FontPreset[] = [
     id: "imFellDWPica",
     label: "IM Fell DW Pica",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/IMFellDWPica-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/IMFellDWPica-Regular.ttf",
     weight: 400,
   },
   {
@@ -160,7 +160,7 @@ export const fontPresets: FontPreset[] = [
     id: "medievalSharp",
     label: "MedievalSharp",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/MedievalSharp-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/MedievalSharp-Regular.ttf",
     weight: 400,
   },
   {
@@ -168,7 +168,7 @@ export const fontPresets: FontPreset[] = [
     id: "uncialAntiqua",
     label: "Uncial Antiqua",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/UncialAntiqua-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/UncialAntiqua-Regular.ttf",
     weight: 400,
   },
   {
@@ -176,7 +176,7 @@ export const fontPresets: FontPreset[] = [
     id: "germaniaOne",
     label: "Germania One",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/GermaniaOne-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/GermaniaOne-Regular.ttf",
     weight: 400,
   },
   {
@@ -184,7 +184,7 @@ export const fontPresets: FontPreset[] = [
     id: "pirataOne",
     label: "Pirata One",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/PirataOne-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/PirataOne-Regular.ttf",
     weight: 400,
   },
   {
@@ -192,7 +192,7 @@ export const fontPresets: FontPreset[] = [
     id: "grenzeGotisch",
     label: "Grenze Gotisch",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/GrenzeGotisch.ttf",
+    sourcePath: "./assets/fonts/presets/GrenzeGotisch.ttf",
     weight: 700,
   },
   {
@@ -200,7 +200,7 @@ export const fontPresets: FontPreset[] = [
     id: "oldStandardTT",
     label: "Old Standard TT",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/OldStandardTT-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/OldStandardTT-Regular.ttf",
     weight: 400,
   },
   {
@@ -208,7 +208,7 @@ export const fontPresets: FontPreset[] = [
     id: "cinzelDecorative",
     label: "Cinzel Decorative",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/CinzelDecorative-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/CinzelDecorative-Regular.ttf",
     weight: 400,
   },
   {
@@ -216,7 +216,7 @@ export const fontPresets: FontPreset[] = [
     id: "almendraSC",
     label: "Almendra SC",
     license: "OFL",
-    sourcePath: "/assets/fonts/presets/AlmendraSC-Regular.ttf",
+    sourcePath: "./assets/fonts/presets/AlmendraSC-Regular.ttf",
     weight: 400,
   },
 ];

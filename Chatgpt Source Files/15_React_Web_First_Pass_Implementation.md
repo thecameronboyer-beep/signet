@@ -33,6 +33,26 @@ There is no backend, authentication, real messaging, or Capacitor wrapper in thi
 
 Capacitor remains the intended future Android packaging path after the web app stabilizes.
 
+## Hosted Browser Build
+
+Signet can be published as a static GitHub Pages browser build for phone testing away from the local network.
+
+The public browser URL is:
+
+```text
+https://thecameronboyer-beep.github.io/signet/
+```
+
+The publish workflow is:
+
+```text
+npm run publish:browser
+```
+
+That command builds the Vite app and copies `dist` into `docs` for GitHub Pages.
+
+The Vite build uses a relative base path so the app works from the `/signet/` repository path.
+
 ## Seed Data Policy
 
 The active React prototype should not ship with fictional demo people, sample correspondence, or prewritten sample pages.

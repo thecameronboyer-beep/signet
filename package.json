@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "publish:browser": "npm run build && node scripts/publish-browser-docs.mjs",
     "sync:quill": "node scripts/sync-quill-from-source.mjs"
   },
   "dependencies": {

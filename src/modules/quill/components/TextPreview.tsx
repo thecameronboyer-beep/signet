@@ -490,7 +490,7 @@ const HEADER_FONT_SIZE_MULTIPLIER = 3;
 const LONG_SKINNY_BOTTOM_PADDING_RATIO = 0.12;
 const LONG_SKINNY_TOP_PADDING_RATIO = 0.3;
 const STYLE_CANVAS_MAX_PIXELS = 850_000;
-const MANUSCRIPT_PARCHMENT_SRC = "/assets/parchment-clean-vellum.png";
+const MANUSCRIPT_PARCHMENT_SRC = "./assets/parchment-clean-vellum.png";
 
 const exportPresets: Array<{
   id: ExportPresetId;
@@ -666,7 +666,7 @@ const inkSwatches = [
 ];
 
 const previewStickerExpression: EyeExpression = "googly";
-const STRAWBERRY_MARKET_STICKER_PATH = "/assets/stickers/strawberry-market";
+const STRAWBERRY_MARKET_STICKER_PATH = "./assets/stickers/strawberry-market";
 const styleStickerAssets: StyleStickerAsset[] = [
   { id: "eyes", kind: "eyes", label: "Eyes" },
   {

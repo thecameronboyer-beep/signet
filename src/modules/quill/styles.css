@@ -3,7 +3,7 @@
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/Fredoka.ttf") format("truetype");
+  src: url("./fonts/presets/Fredoka.ttf") format("truetype");
 }
 
 @font-face {
@@ -11,7 +11,7 @@
   font-weight: 400 800;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/Baloo2.ttf") format("truetype");
+  src: url("./fonts/presets/Baloo2.ttf") format("truetype");
 }
 
 @font-face {
@@ -19,7 +19,7 @@
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/DynaPuff.ttf") format("truetype");
+  src: url("./fonts/presets/DynaPuff.ttf") format("truetype");
 }
 
 @font-face {
@@ -27,7 +27,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/BubblegumSans-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/BubblegumSans-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -35,7 +35,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/Sniglet-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/Sniglet-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -43,7 +43,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/PatrickHand-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/PatrickHand-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -51,7 +51,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/ShortStack-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/ShortStack-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -59,7 +59,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/Schoolbell-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/Schoolbell-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -67,7 +67,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/ComicNeue-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/ComicNeue-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -75,7 +75,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/CuteFont-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/CuteFont-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -83,7 +83,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/SingleDay-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/SingleDay-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -91,7 +91,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/Gaegu-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/Gaegu-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -99,7 +99,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/Cedarville-Cursive.ttf") format("truetype");
+  src: url("./fonts/presets/Cedarville-Cursive.ttf") format("truetype");
 }
 
 @font-face {
@@ -107,7 +107,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/IMFellEnglish-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/IMFellEnglish-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -115,7 +115,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/IMFellDWPica-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/IMFellDWPica-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -123,7 +123,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/MedievalSharp-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/MedievalSharp-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -131,7 +131,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/UncialAntiqua-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/UncialAntiqua-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -139,7 +139,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/GermaniaOne-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/GermaniaOne-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -147,7 +147,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/PirataOne-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/PirataOne-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -155,7 +155,7 @@
   font-weight: 400 900;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/GrenzeGotisch.ttf") format("truetype");
+  src: url("./fonts/presets/GrenzeGotisch.ttf") format("truetype");
 }
 
 @font-face {
@@ -163,7 +163,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/OldStandardTT-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/OldStandardTT-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -171,7 +171,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/CinzelDecorative-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/CinzelDecorative-Regular.ttf") format("truetype");
 }
 
 @font-face {
@@ -179,7 +179,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/assets/fonts/presets/AlmendraSC-Regular.ttf") format("truetype");
+  src: url("./fonts/presets/AlmendraSC-Regular.ttf") format("truetype");
 }
 
 :root {

@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -36,9 +36,38 @@ function resetAndCopyDirectory(source, target, options = {}) {
   });
 }
 
+function rewriteHostedAssetPaths(target) {
+  for (const entry of readdirSync(target, { withFileTypes: true })) {
+    const entryPath = resolve(target, entry.name);
+
+    if (entry.isDirectory()) {
+      rewriteHostedAssetPaths(entryPath);
+      continue;
+    }
+
+    if (!entry.isFile() || !/\.(css|ts|tsx)$/.test(entry.name) || statSync(entryPath).size > 2_000_000) {
+      continue;
+    }
+
+    const source = readFileSync(entryPath, "utf8");
+    const updated = entry.name.endsWith(".css")
+      ? source
+          .replaceAll('url("/assets/', 'url("./')
+          .replaceAll("url('/assets/", "url('./")
+      : source
+          .replaceAll('"/assets/', '"./assets/')
+          .replaceAll("'/assets/", "'./assets/");
+
+    if (updated !== source) {
+      writeFileSync(entryPath, updated);
+    }
+  }
+}
+
 resetAndCopyDirectory(sourceSrc, targetModule, {
   excludeRootFiles: new Set(["main.tsx", "pwa.ts"]),
 });
 resetAndCopyDirectory(sourceAssets, targetAssets);
+rewriteHostedAssetPaths(targetModule);
 
 console.log(`Synced Quill snapshot from ${quillSourceRoot}`);
