@@ -18,6 +18,13 @@ The public browser version is served from:
 https://thecameronboyer-beep.github.io/signet/
 ```
 
+Standalone Signet modules are served from:
+
+```text
+https://thecameronboyer-beep.github.io/signet/journal-lab.html
+https://thecameronboyer-beep.github.io/signet/quill.html
+```
+
 To publish the current browser build to that link:
 
 ```bash
@@ -44,4 +51,4 @@ On iPhone Safari:
 
 ## Important
 
-This version is local-first. Any pages, fonts, or saved work stay in that device/browser storage.
+This version is local-first. Any Journal books, pages, fonts, or saved work stay in that device/browser storage.

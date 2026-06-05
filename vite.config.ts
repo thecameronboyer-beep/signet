@@ -11,6 +11,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        journalLab: resolve(projectRoot, "journal-lab.html"),
         main: resolve(projectRoot, "index.html"),
         quill: resolve(projectRoot, "quill.html"),
       },

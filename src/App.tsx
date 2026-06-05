@@ -3,7 +3,6 @@ import { BookOpen, Layers, PenTool, Settings } from "lucide-react";
 import { AppShell } from "./components/AppShell";
 import { BottomNav } from "./components/BottomNav";
 import { LibraryView } from "./views/LibraryView";
-import { JournalView } from "./views/JournalView";
 import { SettingsView } from "./views/SettingsView";
 import { journalProjects, libraryItems, quillPages } from "./data/mockData";
 import type { AppView, QuillPage } from "./types";
@@ -49,7 +48,16 @@ export default function App() {
     window.location.assign("./quill.html");
   }
 
+  function openJournalLabApp() {
+    window.location.assign("./journal-lab.html");
+  }
+
   function handleNavChange(nextView: AppView) {
+    if (nextView === "journal") {
+      openJournalLabApp();
+      return;
+    }
+
     if (nextView === "quill") {
       openQuillApp();
       return;
@@ -60,26 +68,10 @@ export default function App() {
 
   function openPage(pageId: string) {
     setSelectedPageId(pageId);
-    openQuillApp();
-  }
-
-  function createPage() {
-    openQuillApp();
+    openJournalLabApp();
   }
 
   const activeView = (() => {
-    if (view === "journal") {
-      return (
-        <JournalView
-          projects={journalProjects}
-          pages={pages}
-          selectedPageId={selectedPage?.id}
-          onCreatePage={createPage}
-          onOpenPage={openPage}
-        />
-      );
-    }
-
     if (view === "settings") {
       return <SettingsView />;
     }
@@ -90,7 +82,7 @@ export default function App() {
         projects={journalProjects}
         pages={pages}
         selectedPageId={selectedPage?.id}
-        onOpenJournal={() => setView("journal")}
+        onOpenJournal={openJournalLabApp}
         onOpenPage={openPage}
       />
     );

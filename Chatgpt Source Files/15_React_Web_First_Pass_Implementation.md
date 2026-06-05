@@ -22,7 +22,7 @@ The first React pass uses:
 - React
 - TypeScript
 - lucide-react icons
-- A multi-page Vite build for the Signet shell and Quill snapshot
+- A multi-page Vite build for the Signet shell, Journal Lab snapshot, and Quill snapshot
 - Local mock data
 - Local browser storage
 - Simple typed view-state navigation
@@ -81,6 +81,57 @@ Library displays Journal projects, font assets, themes, and saved materials.
 
 Correspondence remains a future optional sharing area, not an active demo surface.
 
+## Journal Lab Snapshot Integration
+
+Journal Lab is currently integrated as a copied snapshot from:
+
+```text
+D:\Journal Lab
+```
+
+Signet owns these wrapper files:
+
+```text
+journal-lab.html
+src\journalLabEntry.ts
+src\journalLabEntry.css
+```
+
+The copied Journal Lab source lives at:
+
+```text
+src\modules\journal-lab
+```
+
+Journal Lab public runtime assets live under:
+
+```text
+public\journal-lab
+```
+
+Refresh the Signet copy with:
+
+```text
+npm run sync:journal-lab
+```
+
+The upstream Journal Lab app remains `D:\Journal Lab`. Signet should not hand-edit copied Journal Lab internals unless the same change is intended to be applied upstream later.
+
+The copied Journal Lab module keeps Journal Lab's existing storage keys:
+
+```text
+journal-lab.book-builder.v1
+journal-lab-book-builder
+```
+
+Journal Lab's standalone service worker is copied as metadata/source material but is not registered in Signet.
+
+The hosted Journal Lab URL is:
+
+```text
+https://thecameronboyer-beep.github.io/signet/journal-lab.html
+```
+
 ## Quill Snapshot Integration
 
 Quill is currently integrated as a copied snapshot from:
@@ -121,12 +172,10 @@ The copied Quill module keeps Quill's existing local storage keys, including `lo
 
 Quill's standalone service worker is not registered in Signet in this pass.
 
-Journal Lab is not imported yet. It waits for the cleaned/gutted Journal Lab source.
-
 ## Included Views
 
 - Library
-- Journal
+- Journal Lab snapshot at `/journal-lab.html`
 - Quill snapshot at `/quill.html`
 - Settings
 
@@ -158,23 +207,21 @@ The app should not open to a marketing homepage.
 
 ## Current Verification Status
 
-Verified in the local workspace:
+Verified in the local workspace on June 5, 2026:
 
-- `npm install pixi.js @capacitor/core @capacitor/filesystem @capacitor/share` completes with no reported vulnerabilities
+- `npm run sync:journal-lab` passes
 - `npm run build` passes
-- Existing Vite dev server is available at `http://127.0.0.1:5175/`
-- Browser smoke test passes for `/` and `/quill.html`
-- Phone-sized viewport `390x844` works
-- Desktop viewport works
-- Library loads first
-- Quill navigation opens `/quill.html`
-- Journal view opens
-- Quill snapshot opens
-- Quill preview surface renders
-- Quill Design mode opens the glyph editor canvas
-- Quill font preset asset `/assets/fonts/presets/Fredoka.ttf` returns HTTP 200
-- Settings view opens
-- Settings no longer lists Local Font Studio or Journal Lab as separate modules
+- `npm run publish:browser` passes and refreshes `docs`
+- `dist` and `docs` contain `index.html`, `quill.html`, and `journal-lab.html`
+- `dist` and `docs` contain namespaced Journal Lab assets under `journal-lab`
+- Local Vite preview returns HTTP 200 for `/`, `/journal-lab.html`, `/quill.html`, and `/journal-lab/journal-lab.webmanifest`
+- Journal navigation opens `/journal-lab.html`
+- Journal Lab snapshot opens from the Signet wrapper
+- Journal Lab return control links back to `./`
+- Quill navigation still opens `/quill.html`
+- Journal Lab keeps its original storage keys: `journal-lab.book-builder.v1` and `journal-lab-book-builder`
+- The Signet Journal Lab wrapper does not register Journal Lab's standalone service worker
+- Settings no longer lists Local Font Studio as a separate module
 - Runtime UI no longer contains fictional demo Correspondents
 - Runtime UI no longer contains seeded demo pages or demo Library assets
 

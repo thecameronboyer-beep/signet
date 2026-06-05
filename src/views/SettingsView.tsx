@@ -1,14 +1,14 @@
 import { BookOpen, Library, MessageSquare, PenTool, Smartphone } from "lucide-react";
 
-const futureModules = [
+const systemAreas = [
   {
     name: "Quill",
     description: "Writing, handwriting, page creation, rendering, Seals, and font tools.",
     icon: PenTool,
   },
   {
-    name: "Journal",
-    description: "Project assembly: organize pages from Quill into a coherent Journal project.",
+    name: "Journal Lab",
+    description: "Integrated project assembly: organize imported Quill pages into Journal books.",
     icon: BookOpen,
   },
   {
@@ -58,7 +58,7 @@ export function SettingsView() {
       </div>
 
       <div className="module-list">
-        {futureModules.map((module) => {
+        {systemAreas.map((module) => {
           const Icon = module.icon;
 
           return (

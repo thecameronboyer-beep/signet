@@ -34,6 +34,44 @@ A Journal can function as:
 
 The user decides how organized or unorganized each Journal project should be.
 
+## Current Implementation
+
+The active Signet implementation opens Journal through Journal Lab.
+
+Journal Lab is integrated into Signet as a copied snapshot from:
+
+```text
+D:\Journal Lab
+```
+
+The Signet wrapper entry is:
+
+```text
+journal-lab.html
+```
+
+The copied source lives under:
+
+```text
+src\modules\journal-lab
+```
+
+The copied public assets live under:
+
+```text
+public\journal-lab
+```
+
+Refresh the snapshot with:
+
+```text
+npm run sync:journal-lab
+```
+
+Journal Lab remains the upstream editable project. Signet receives synced snapshots.
+
+Journal Lab's standalone service worker should not be registered inside Signet, because Signet is the hosted app container.
+
 ## Core Principle
 
 ```text
