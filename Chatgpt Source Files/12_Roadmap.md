@@ -28,6 +28,13 @@ Synopsis preserves knowledge.
 
 Status: in progress
 
+Current implementation note:
+
+- Signet now opens a copied Quill snapshot at `quill.html`.
+- The Quill upstream remains `D:\Local Font Studio`.
+- Future Quill updates should be refreshed into Signet with `npm run sync:quill`.
+- Journal Lab integration is intentionally deferred until the cleaned/gutted source is ready.
+
 The first source pass defines:
 
 - Signet as the full platform
@@ -243,12 +250,14 @@ Exit criteria:
 
 Goal: build the first private writing and project workspace inside Signet.
 
+Implementation note: the current Quill milestone starts with the real handwriting/font studio snapshot, not the earlier placeholder page editor. Direct Journal-to-Quill page data flow remains future work.
+
 MVP scope:
 
 - Open a mobile-first Library
 - View Journal projects, font assets, themes, and saved materials
-- Create pages in Quill
-- Write and edit pages in Quill
+- Open Quill from Signet
+- Create writing, font, handwriting, and expressive assets in Quill
 - Assemble pages into Journal projects
 - Search pages and Library items
 - Filter pages by saved, draft, and pinned state
@@ -271,7 +280,7 @@ Deliverables:
 - Working React app shell
 - Library view
 - Journal project assembly view
-- Quill page editor
+- Quill snapshot entry
 - Local mock data
 - Local browser storage for entry edits
 - Optional template picker
@@ -280,7 +289,7 @@ Deliverables:
 
 Exit criteria:
 
-- A user can create and edit a page in Quill.
+- A user can open the real Quill studio from Signet.
 - A user can assemble pages into a Journal project.
 - A user can view projects and assets in the Library.
 - The app opens to the actual Library experience, not a landing page.

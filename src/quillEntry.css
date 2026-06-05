@@ -1,0 +1,35 @@
+.signet-quill-return {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(248, 230, 194, 0.2);
+  border-radius: 8px;
+  color: var(--app-primary-text, #17110b);
+  background: linear-gradient(135deg, var(--app-gold, #c8a45d), var(--app-primary, #c8a45d));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+.signet-quill-return:hover,
+.signet-quill-return:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--app-accent, #82d0bc) 68%, transparent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .signet-quill-return {
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    min-height: 40px;
+    padding-inline: 12px;
+  }
+}

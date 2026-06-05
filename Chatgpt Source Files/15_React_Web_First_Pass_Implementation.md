@@ -22,6 +22,7 @@ The first React pass uses:
 - React
 - TypeScript
 - lucide-react icons
+- A multi-page Vite build for the Signet shell and Quill snapshot
 - Local mock data
 - Local browser storage
 - Simple typed view-state navigation
@@ -60,11 +61,53 @@ Library displays Journal projects, font assets, themes, and saved materials.
 
 Correspondence remains a future optional sharing area, not an active demo surface.
 
+## Quill Snapshot Integration
+
+Quill is currently integrated as a copied snapshot from:
+
+```text
+D:\Local Font Studio
+```
+
+Signet owns these wrapper files:
+
+```text
+quill.html
+src\quillEntry.tsx
+src\quillEntry.css
+```
+
+The copied Quill source lives at:
+
+```text
+src\modules\quill
+```
+
+Quill public runtime assets live under:
+
+```text
+public\assets
+```
+
+Refresh the Signet copy with:
+
+```text
+npm run sync:quill
+```
+
+The upstream Quill app remains `D:\Local Font Studio`. Signet should not hand-edit copied Quill internals unless the same change is intended to be applied upstream later.
+
+The copied Quill module keeps Quill's existing local storage keys, including `local-font-studio:*`, so future refreshes remain low-friction.
+
+Quill's standalone service worker is not registered in Signet in this pass.
+
+Journal Lab is not imported yet. It waits for the cleaned/gutted Journal Lab source.
+
 ## Included Views
 
 - Library
 - Journal
-- Quill
+- Quill snapshot at `/quill.html`
 - Settings
 
 ## Future Modules
@@ -97,35 +140,23 @@ The app should not open to a marketing homepage.
 
 Verified in the local workspace:
 
-- `npm install` completes with no reported vulnerabilities
+- `npm install pixi.js @capacitor/core @capacitor/filesystem @capacitor/share` completes with no reported vulnerabilities
 - `npm run build` passes
-- Vite dev server launches
-- Actual dev URL is `http://127.0.0.1:5175/` because ports `5173` and `5174` were already in use
-- Browser smoke test passes
+- Existing Vite dev server is available at `http://127.0.0.1:5175/`
+- Browser smoke test passes for `/` and `/quill.html`
 - Phone-sized viewport `390x844` works
 - Desktop viewport works
 - Library loads first
-- New page opens Quill
-- Page edits and saved state update through local browser storage
+- Quill navigation opens `/quill.html`
 - Journal view opens
-- Quill view opens
+- Quill snapshot opens
+- Quill preview surface renders
+- Quill Design mode opens the glyph editor canvas
+- Quill font preset asset `/assets/fonts/presets/Fredoka.ttf` returns HTTP 200
 - Settings view opens
 - Settings no longer lists Local Font Studio or Journal Lab as separate modules
 - Runtime UI no longer contains fictional demo Correspondents
 - Runtime UI no longer contains seeded demo pages or demo Library assets
-
-Smoke test screenshots are local-only artifacts under:
-
-```text
-D:\Signet\.local-dev\screenshots
-```
-
-Updated smoke screenshots include:
-
-```text
-mobile-library-updated.png
-mobile-quill-updated.png
-```
 
 ## Documentation Rule
 
