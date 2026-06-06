@@ -1,14 +1,14 @@
-# Signet Roadmap
+# Signet And Seal Roadmap
 
-This roadmap describes the intended build order for Signet.
+This roadmap describes the intended build order for Signet And Seal.
 
 The roadmap should stay aligned with the source files. When product direction changes, this file should be updated alongside the relevant terminology, structure, UI, Quill, Journals, Library, Guilds, and correspondence model documents.
 
 ## Roadmap Principle
 
-Signet is not a generic messaging app.
+Signet And Seal is not a generic messaging app.
 
-Signet is a system for organizing correspondence by meaning, preserving knowledge, and expressing identity through language, symbols, and Seals.
+Signet And Seal is a system for organizing correspondence by meaning, preserving knowledge, and expressing identity through language, symbols, and Seals.
 
 Core philosophy:
 
@@ -18,7 +18,7 @@ Journal assembles pages.
 Correspondence moves language.
 Library displays and preserves saved work.
 Guilds evolve language.
-Signet connects them all.
+Signet And Seal connects them all.
 
 Dialogue creates knowledge.
 Synopsis preserves knowledge.
@@ -30,17 +30,17 @@ Status: in progress
 
 Current implementation note:
 
-- Signet now opens a copied Quill snapshot at `quill.html`.
+- Signet And Seal now opens a copied Quill snapshot at `quill.html`.
 - The Quill upstream remains `D:\Local Font Studio`.
-- Future Quill updates should be refreshed into Signet with `npm run sync:quill`.
-- Signet now opens a copied Journal Lab snapshot at `journal-lab.html`.
+- Future Quill updates should be refreshed into Signet And Seal with `npm run sync:quill`.
+- Signet And Seal now opens a copied Journal Lab snapshot at `journal-lab.html`.
 - The Journal Lab upstream remains `D:\Journal Lab`.
-- Future Journal Lab updates should be refreshed into Signet with `npm run sync:journal-lab`.
+- Future Journal Lab updates should be refreshed into Signet And Seal with `npm run sync:journal-lab`.
 
 The first source pass defines:
 
-- Signet as the full platform
-- My Signet or Signet Profile as the user's identity/profile area
+- Signet And Seal as the full platform
+- My Signet or Signet And Seal Profile as the user's identity/profile area
 - Correspondents as top-level people or relationship entries
 - Chapters as main topics
 - Acts as categories or types inside Chapters
@@ -81,7 +81,7 @@ Key decisions:
 
 - Correspondent is the top-level relationship object.
 - The user's identity mark is called a Seal.
-- Signet is the app, My Signet or Signet Profile is the identity/profile area, Seal is the designed identity mark, and Emblem is the image placed on the Seal.
+- Signet And Seal is the app, My Signet or Signet And Seal Profile is the identity/profile area, Seal is the designed identity mark, and Emblem is the image placed on the Seal.
 - Each Chapter has one Synopsis by default.
 - Chapter is the main topic.
 - Act is the category or type inside a Chapter.
@@ -112,12 +112,12 @@ Exit criteria:
 
 ## Phase 2: Interface Architecture
 
-Goal: define the first usable Signet interface before code implementation.
+Goal: define the first usable Signet And Seal interface before code implementation.
 
 Required layout direction:
 
 ```text
-[Seal] Signet
+[Seal] Signet And Seal
 
 Sidebar
 - Correspondents
@@ -138,7 +138,7 @@ Main Area
 
 Core UI flows:
 
-- Open Signet
+- Open Signet And Seal
 - View Correspondents
 - View Journals
 - Select a Correspondent
@@ -175,7 +175,7 @@ Goal: define the first data structure before building user-facing behavior.
 Core entities:
 
 - User
-- My Signet or Signet Profile
+- My Signet or Signet And Seal Profile
 - Seal
 - Emblem
 - Journal
@@ -250,7 +250,7 @@ Exit criteria:
 
 ## Phase 4: Library, Journal, And Quill MVP
 
-Goal: build the first private writing and project workspace inside Signet.
+Goal: build the first private writing and project workspace inside Signet And Seal.
 
 Implementation note: the current Quill milestone starts with the real handwriting/font studio snapshot, and the current Journal milestone starts with the real Journal Lab snapshot. Direct automatic Quill-to-Journal data flow remains future work, but Journal Lab can import supported Quill page files.
 
@@ -258,7 +258,7 @@ MVP scope:
 
 - Open a mobile-first Library
 - View Journal projects, font assets, themes, and saved materials
-- Open Quill from Signet
+- Open Quill from Signet And Seal
 - Create writing, font, handwriting, and expressive assets in Quill
 - Assemble pages into Journal projects
 - Search pages and Library items
@@ -291,8 +291,8 @@ Deliverables:
 
 Exit criteria:
 
-- A user can open the real Quill studio from Signet.
-- A user can open Journal Lab from Signet and assemble pages into a Journal project.
+- A user can open the real Quill studio from Signet And Seal.
+- A user can open Journal Lab from Signet And Seal and assemble pages into a Journal project.
 - A user can view projects and assets in the Library.
 - The app opens to the actual Library experience, not a landing page.
 
@@ -449,7 +449,7 @@ Quill responsibilities:
 - Create Seals
 - Create Emblems for Seals
 - Create expressive assets
-- Support Seals and Signet identity
+- Support Seals and Signet And Seal identity
 
 Possible first Quill scope:
 
@@ -465,7 +465,7 @@ Deliverables:
 - Quill landing view
 - First creative tool
 - Save to Library
-- Apply to Signet or Seal
+- Apply to Signet And Seal or Seal
 
 Exit criteria:
 
@@ -514,7 +514,7 @@ Exit criteria:
 
 ## Phase 10: Guilds MVP
 
-Goal: extend Signet's structure from private Correspondence into collaborative communities.
+Goal: extend Signet And Seal's structure from private Correspondence into collaborative communities.
 
 Guild responsibilities:
 
@@ -582,7 +582,7 @@ Exit criteria:
 
 ## Phase 12: Privacy, Permissions, And Trust
 
-Goal: make Signet safe enough for personal and relational memory.
+Goal: make Signet And Seal safe enough for personal and relational memory.
 
 Important areas:
 
@@ -610,7 +610,7 @@ Exit criteria:
 
 ## Phase 13: Product Polish And Release Readiness
 
-Goal: make Signet feel coherent, reliable, and ready for real users.
+Goal: make Signet And Seal feel coherent, reliable, and ready for real users.
 
 Focus areas:
 
@@ -636,7 +636,7 @@ Deliverables:
 
 Exit criteria:
 
-- Signet is usable as a daily correspondence, Journal, and creative identity system.
+- Signet And Seal is usable as a daily correspondence, Journal, and creative identity system.
 - Source files match implemented behavior.
 - The app's terminology, hierarchy, and philosophy remain intact.
 
@@ -647,7 +647,7 @@ The first build should focus on the Library, Journal, and Quill MVP.
 Build this first:
 
 ```text
-[Seal] Signet
+[Seal] Signet And Seal
 
 Library
   -> Journal Project

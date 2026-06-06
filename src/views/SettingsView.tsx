@@ -34,7 +34,7 @@ export function SettingsView() {
       <div className="view-heading">
         <p className="eyebrow">Local-first setup</p>
         <h1>Settings</h1>
-        <p>Early app preferences and module readiness for the Signet umbrella app.</p>
+        <p>Early app preferences and module readiness for the Signet And Seal umbrella app.</p>
       </div>
 
       <div className="settings-panel">

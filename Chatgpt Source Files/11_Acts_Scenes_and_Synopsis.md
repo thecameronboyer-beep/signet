@@ -1,6 +1,6 @@
 # Acts, Scenes, And Synopsis
 
-This file defines the Act, Scene, and Synopsis structure for Signet.
+This file defines the Act, Scene, and Synopsis structure for Signet And Seal.
 
 ## Core Structure
 

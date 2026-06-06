@@ -4,7 +4,7 @@ Status: superseded by the React web first pass.
 
 The native Android prototype was a first-pass test and has been retired. The active implementation target is now the Vite + React + TypeScript app at `D:\Signet`, intended to be packaged for Android later with Capacitor.
 
-This file records the first native Android implementation plan and scope for Signet.
+This file records the first native Android implementation plan and scope for Signet And Seal.
 
 ## Project Location
 
@@ -72,7 +72,7 @@ Supabase remains the default future backend assumption, but no Supabase code is 
 Included:
 
 - Home dashboard
-- `[Seal] Signet` top logo that returns to Home
+- `[Seal] Signet And Seal` top logo that returns to Home
 - Bottom navigation for Correspondents, Journals, and Quill
 - Top menu for Library, Guilds, My Signet, and Settings
 - Correspondents drill-down
@@ -149,4 +149,4 @@ Verified in the local workspace:
 
 ## Documentation Rule
 
-Any change to this implementation that affects Signet terminology, hierarchy, layout, or scope should update the relevant source files in the same work.
+Any change to this implementation that affects Signet And Seal terminology, hierarchy, layout, or scope should update the relevant source files in the same work.

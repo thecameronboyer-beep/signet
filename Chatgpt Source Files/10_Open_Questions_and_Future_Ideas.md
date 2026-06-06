@@ -5,11 +5,11 @@ This file collects unresolved questions and future ideas to explore before devel
 ## Resolved Product Decisions
 
 - Correspondent is the top-level relationship object.
-- The main activities in Signet are making fonts and identity assets in Quill, capturing private thought in Journals, and talking to people through Correspondence.
+- The main activities in Signet And Seal are making fonts and identity assets in Quill, capturing private thought in Journals, and talking to people through Correspondence.
 - A user's Seal is created in Quill.
 - A user's Seal is displayed beside their name and at the top of their profile.
-- Signet is the name of the app.
-- My Signet or Signet Profile should describe the user's identity/profile area.
+- Signet And Seal is the name of the app.
+- My Signet or Signet And Seal Profile should describe the user's identity/profile area.
 - A Seal is the user's designed identity mark.
 - An Emblem is the image placed on the Seal.
 - Each Chapter has one Synopsis by default.
@@ -111,7 +111,7 @@ This file collects unresolved questions and future ideas to explore before devel
 - Should Quill start with fonts, emblems, stickers, or symbol systems?
 - How much AI generation should Quill include?
 - Can users edit AI-generated assets manually?
-- Can Quill assets be exported outside Signet?
+- Can Quill assets be exported outside Signet And Seal?
 
 ## Library Questions
 
@@ -126,8 +126,8 @@ This file collects unresolved questions and future ideas to explore before devel
 - How much of My Signet appears in normal messaging?
 - Can users have multiple Signets?
 - Can users use different Signets in different Correspondence or Guilds?
-- Can a Signet evolve over time?
-- Should old messages preserve the Signet style used when they were sent?
+- Can a Signet And Seal evolve over time?
+- Should old messages preserve the Signet And Seal style used when they were sent?
 
 ## Future Feature Ideas
 

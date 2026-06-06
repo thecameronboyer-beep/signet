@@ -1,6 +1,6 @@
-# CODEX INSTRUCTIONS - SIGNET
+# CODEX INSTRUCTIONS - Signet And Seal
 
-When making changes to Signet, always keep the source files updated.
+When making changes to Signet And Seal, always keep the source files updated.
 
 ## 1. Source Files Are The Authority
 
@@ -12,9 +12,9 @@ If the app changes, update the documentation.
 
 If the documentation changes, make sure the app still matches it.
 
-## 2. Preserve Signet Terminology
+## 2. Preserve Signet And Seal Terminology
 
-Use the established Signet vocabulary consistently:
+Use the established Signet And Seal vocabulary consistently:
 
 - Correspondent = person/contact
 - Chapter = main topic
@@ -120,7 +120,7 @@ Export format should be structured, readable, and useful for planning, recommend
 
 ## 7. UI Principles
 
-Signet should not feel like a generic messaging app.
+Signet And Seal should not feel like a generic messaging app.
 
 Avoid endless chronological chat as the primary structure.
 
@@ -138,7 +138,7 @@ The interface should emphasize:
 The top-left brand area should contain:
 
 ```text
-[Seal] Signet
+[Seal] Signet And Seal
 ```
 
 The sidebar should include:
@@ -251,7 +251,7 @@ Do not introduce new product concepts without documenting:
 
 Before committing, verify:
 
-- UI labels match Signet terminology
+- UI labels match Signet And Seal terminology
 - Data models match the documented hierarchy
 - Journal features do not accidentally inherit required Correspondence structure
 - Docs match implemented behavior
@@ -260,7 +260,7 @@ Before committing, verify:
 
 ## 14. Preferred Design Direction
 
-Signet is a system for organizing correspondence by meaning, not by chronology.
+Signet And Seal is a system for organizing correspondence by meaning, not by chronology.
 
 The product should support:
 
@@ -283,7 +283,7 @@ Library displays and preserves saved work.
 
 Guilds evolve language.
 
-Signet connects them all.
+Signet And Seal connects them all.
 
 Dialogue creates knowledge.
 

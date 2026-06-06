@@ -1,8 +1,8 @@
 # Feature Map
 
-This file groups the early Signet feature ideas by product area.
+This file groups the early Signet And Seal feature ideas by product area.
 
-## Signet Platform
+## Signet And Seal Platform
 
 Possible features:
 
@@ -16,7 +16,7 @@ Possible features:
 - Creative asset reuse
 - Community spaces
 
-## User Signet
+## User Signet And Seal
 
 Possible features:
 
@@ -26,9 +26,9 @@ Possible features:
 - Personal color palette
 - Personal stickers
 - Personal symbol system
-- Signet preview
-- Signet editing
-- Active Signet selection
+- Signet And Seal preview
+- Signet And Seal editing
+- Active Signet And Seal selection
 
 ## Seals
 
@@ -36,7 +36,7 @@ Possible features:
 
 - Display user identity mark
 - Display Correspondent identity mark
-- Show top-left brand area as [Seal] Signet
+- Show top-left brand area as [Seal] Signet And Seal
 - Show Correspondent list entries as [Seal] Name
 - Show user's Seal beside their name
 - Show user's Seal at the top of their profile
@@ -208,7 +208,7 @@ Possible features:
 - Store color palettes
 - Store templates
 - Organize assets
-- Reuse assets across Signet
+- Reuse assets across Signet And Seal
 - Share assets with Guilds
 
 ## Cross-System Features

@@ -1,6 +1,6 @@
 # Core Principles
 
-Signet is built around the belief that communication is more than message exchange.
+Signet And Seal is built around the belief that communication is more than message exchange.
 
 A friendship is not a single conversation.
 
@@ -16,7 +16,7 @@ Users are not merely exchanging messages. They are writing Stories together.
 
 ## Product Pillars
 
-Every major feature in Signet should support:
+Every major feature in Signet And Seal should support:
 
 - Identity
 - Expression
@@ -30,7 +30,7 @@ Every major feature in Signet should support:
 
 Users should be able to represent themselves in ways that feel personal and recognizable.
 
-Identity in Signet is expressed through:
+Identity in Signet And Seal is expressed through:
 
 - Emblems
 - Fonts
@@ -41,7 +41,7 @@ Identity in Signet is expressed through:
 
 ## Expression
 
-Signet should restore some of the personality that was lost as communication shifted from handwritten letters to uniform digital messages.
+Signet And Seal should restore some of the personality that was lost as communication shifted from handwritten letters to uniform digital messages.
 
 Messages should feel personal, not generic.
 
@@ -55,19 +55,19 @@ Users should be able to create assets that become part of how they communicate.
 
 Communication should remain useful and navigable over time.
 
-Signet should help users preserve context instead of forcing them to dig through years of chat history.
+Signet And Seal should help users preserve context instead of forcing them to dig through years of chat history.
 
 ## Storytelling
 
 Relationships naturally develop histories.
 
-Signet should make those histories visible, organized, and meaningful.
+Signet And Seal should make those histories visible, organized, and meaningful.
 
 ## Knowledge Retention
 
 Conversations often contain useful conclusions, preferences, plans, questions, and discoveries.
 
-Signet should preserve what was learned without forcing users to reread every message.
+Signet And Seal should preserve what was learned without forcing users to reread every message.
 
 Scenes are where ideas are explored.
 
@@ -75,7 +75,7 @@ Synopses are where understanding is retained.
 
 ## Guiding Product Belief
 
-Signet should treat communication as a lasting record of shared experience, not as a disposable stream.
+Signet And Seal should treat communication as a lasting record of shared experience, not as a disposable stream.
 
 Dialogue creates knowledge.
 

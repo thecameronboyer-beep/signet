@@ -1,10 +1,10 @@
-# Signet Identity System
+# Signet And Seal Identity System
 
-Every user has a Signet identity.
+Every user has a Signet And Seal identity.
 
-The app is called Signet.
+The app is called Signet And Seal.
 
-The user's identity area can be called My Signet or Signet Profile.
+The user's identity area can be called My Signet or Signet And Seal Profile.
 
 The user's visible identity mark is their Seal.
 
@@ -45,7 +45,7 @@ The Seal is displayed beside the user's name and at the top of the user's profil
 Examples:
 
 ```text
-[Seal] Signet
+[Seal] Signet And Seal
 [Seal] Name
 ```
 
@@ -110,7 +110,7 @@ Assets in My Signet may be created in Quill and stored in the Library.
 
 Those assets can then be reused throughout:
 
-- Signet
+- Signet And Seal
 - Journals
 - Correspondence
 - Chapters

@@ -4,15 +4,15 @@ As communication shifted from handwritten letters to text messages, much of the 
 
 Messages became faster and more convenient, but also more uniform.
 
-The terminology used throughout Signet reflects the goal of bringing some of that individuality back by treating communication as something personal, expressive, and meaningful.
+The terminology used throughout Signet And Seal reflects the goal of bringing some of that individuality back by treating communication as something personal, expressive, and meaningful.
 
-## Signet
+## Signet And Seal
 
 The name of the platform/app.
 
-Signet is also the larger identity system that connects Seals, fonts, emblems, Journals, Correspondence, Quill, the Library, and Guilds.
+Signet And Seal is also the larger identity system that connects Seals, fonts, emblems, Journals, Correspondence, Quill, the Library, and Guilds.
 
-For user-facing identity pages, prefer My Signet or Signet Profile instead of calling the page simply Signet.
+For user-facing identity pages, prefer My Signet or Signet And Seal Profile instead of calling the page simply Signet And Seal.
 
 ## My Signet
 
@@ -24,7 +24,7 @@ The user's Seal appears at the top of this area.
 
 ## Quill
 
-The writing and page creation surface in Signet.
+The writing and page creation surface in Signet And Seal.
 
 Quill is where writing gets done.
 
@@ -44,7 +44,7 @@ Pages can later be assembled into Journal projects.
 
 ## Journal
 
-The project assembly space within Signet.
+The project assembly space within Signet And Seal.
 
 A Journal is where pages are put together to make a project.
 
@@ -68,7 +68,7 @@ Correspondence replaces the idea of a basic direct message thread with something
 
 ## Correspondent
 
-A person or top-level relationship entry within Signet.
+A person or top-level relationship entry within Signet And Seal.
 
 A Correspondent can contain Chapters that organize the communication with that person.
 
@@ -78,7 +78,7 @@ Correspondent is the top-level relationship object.
 
 A user or Correspondent identity mark.
 
-A Seal is the visible identity marker used in Signet's interface, including the brand area and Correspondent list.
+A Seal is the visible identity marker used in Signet And Seal's interface, including the brand area and Correspondent list.
 
 A user's Seal is created in Quill.
 
@@ -87,7 +87,7 @@ The Seal is displayed beside the user's name and at the top of the user's profil
 Example:
 
 ```text
-[Seal] Signet
+[Seal] Signet And Seal
 [Seal] Name
 ```
 

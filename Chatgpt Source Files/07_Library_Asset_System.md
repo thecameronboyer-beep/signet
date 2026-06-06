@@ -50,8 +50,8 @@ My Signet may pull assets from the Library.
 
 Examples:
 
-- A font created in Quill and stored in the Library can become the user's active Signet font.
-- An emblem stored in the Library can become the user's current Signet emblem.
+- A font created in Quill and stored in the Library can become the user's active Signet And Seal font.
+- An emblem stored in the Library can become the user's current Signet And Seal emblem.
 - Stickers stored in the Library can be used in Correspondence.
 - A color palette stored in the Library can define a user's visual identity.
 

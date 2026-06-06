@@ -1,6 +1,6 @@
 # Correspondence, Chapters, Acts, Scenes, Synopses, And Stories
 
-Signet organizes private communication around Correspondence, Chapters, Acts, Scenes, Synopses, and Stories.
+Signet And Seal organizes private communication around Correspondence, Chapters, Acts, Scenes, Synopses, and Stories.
 
 This structure is meant to preserve meaning over time instead of letting important conversations disappear into an endless stream of messages.
 
@@ -24,7 +24,7 @@ Correspondence with Sarah
 
 ## Correspondents
 
-A Correspondent is a person or relationship entry within Signet.
+A Correspondent is a person or relationship entry within Signet And Seal.
 
 Correspondent is the top-level relationship object.
 
@@ -375,7 +375,7 @@ It gives users a way to understand their communication as something larger than 
 
 The goal is to preserve context and keep communication organized over years.
 
-Signet should help users return to meaningful conversations, remember shared plans, and see the shape of a relationship over time.
+Signet And Seal should help users return to meaningful conversations, remember shared plans, and see the shape of a relationship over time.
 
 ## AI Integration
 

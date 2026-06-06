@@ -1,6 +1,6 @@
-# Signet Mobile Browser Sharing
+# Signet And Seal Mobile Browser Sharing
 
-Signet is built as a mobile-first static web app. There is no backend, login, or server database in this version.
+Signet And Seal is built as a mobile-first static web app. There is no backend, login, or server database in this version.
 
 Each person who opens it stores local app data in that browser.
 
@@ -18,7 +18,7 @@ The public browser version is served from:
 https://thecameronboyer-beep.github.io/signet/
 ```
 
-Standalone Signet modules are served from:
+Standalone Signet And Seal modules are served from:
 
 ```text
 https://thecameronboyer-beep.github.io/signet/journal-lab.html

@@ -1,6 +1,6 @@
 # Quill Creative Studio
 
-Quill is Signet's writing and page creation studio.
+Quill is Signet And Seal's writing and page creation studio.
 
 Quill is the new name for Font Studio and Local Font Studio.
 
@@ -14,15 +14,15 @@ Quill is also responsible for creating fonts, handwriting tools, Seals, emblems,
 
 ## Current Implementation
 
-The current Signet implementation includes Quill as a copied snapshot from:
+The current Signet And Seal implementation includes Quill as a copied snapshot from:
 
 ```text
 D:\Local Font Studio
 ```
 
-The upstream Quill app remains in `D:\Local Font Studio`. Signet keeps a copied runtime under `src\modules\quill` and opens it through `quill.html`.
+The upstream Quill app remains in `D:\Local Font Studio`. Signet And Seal keeps a copied runtime under `src\modules\quill` and opens it through `quill.html`.
 
-Refresh the Signet copy with:
+Refresh the Signet And Seal copy with:
 
 ```text
 npm run sync:quill
@@ -30,13 +30,13 @@ npm run sync:quill
 
 For now, the copied Quill module keeps Quill's existing internal storage keys, including `local-font-studio:*`, so future source refreshes stay mechanical.
 
-The Signet copy does not register Quill's standalone service worker. Signet PWA/offline behavior remains separate.
+The Signet And Seal copy does not register Quill's standalone service worker. Signet And Seal PWA/offline behavior remains separate.
 
 ## Main Purpose
 
 Quill gives users tools to write, create pages, render handwriting, and create expressive assets.
 
-Pages and assets created in Quill can be used throughout Signet.
+Pages and assets created in Quill can be used throughout Signet And Seal.
 
 Users design their Seal in Quill.
 

@@ -1,10 +1,10 @@
-# Signet Project Overview
+# Signet And Seal Project Overview
 
-Signet is a journal-first personal writing app built around private understanding, creative identity, thoughtful correspondence, and long-term memory.
+Signet And Seal is a journal-first personal writing app built around private understanding, creative identity, thoughtful correspondence, and long-term memory.
 
 The first product surface is the Library.
 
-Signet should feel like a slow, intentional journal library, not a chat app or marketing site.
+Signet And Seal should feel like a slow, intentional journal library, not a chat app or marketing site.
 
 Correspondence remains important, but it is optional and thoughtful. It exists for sharing selected understanding with other people, not for replacing the private Journal.
 
@@ -12,9 +12,9 @@ The long-term goal is to let pages be created in Quill, assembled into Journal p
 
 ## Core Idea
 
-Signet is a personal knowledge and correspondence platform where writing, identity, and shared understanding are organized intentionally over time.
+Signet And Seal is a personal knowledge and correspondence platform where writing, identity, and shared understanding are organized intentionally over time.
 
-The primary activities in Signet are:
+The primary activities in Signet And Seal are:
 
 - Creating pages, writing, fonts, Seals, emblems, symbols, and expressive assets in Quill
 - Assembling pages into Journal projects
@@ -34,9 +34,9 @@ It combines:
 
 ## Product Areas
 
-Signet includes several major product areas:
+Signet And Seal includes several major product areas:
 
-- Signet Identity System
+- Signet And Seal Identity System
 - Correspondence
 - Chapters
 - Acts
@@ -50,25 +50,25 @@ Signet includes several major product areas:
 
 ## Naming Note
 
-The word Signet should be used carefully:
+The word Signet And Seal should be used carefully:
 
-- Signet: the platform/app
+- Signet And Seal: the platform/app
 - My Signet: the user's identity/profile area
 - Seal: the user's designed identity mark
 - Emblem: the image placed on the Seal
 
 Recommended product language:
 
-- Users open Signet.
+- Users open Signet And Seal.
 - Users design their Seal in Quill.
 - Users manage their identity in My Signet.
 - A user's Seal appears beside their name and at the top of their profile.
 
 ## Short Product Summary
 
-Signet is a journal-first app where private writing is treated as something meaningful, expressive, and lasting.
+Signet And Seal is a journal-first app where private writing is treated as something meaningful, expressive, and lasting.
 
-Instead of starting from quick chat, Signet starts with pages and projects. Quill is where writing gets done and pages are created. Journal is where pages are assembled into projects. Library is where Journal projects, font assets, themes, and saved materials are viewed. When something should be shared, Correspondence organizes it into Correspondents, Chapters, Acts, Scenes, Synopses, and Stories. Each user has a personal identity expressed through a Seal, fonts, emblems, stickers, color palettes, and symbol systems.
+Instead of starting from quick chat, Signet And Seal starts with pages and projects. Quill is where writing gets done and pages are created. Journal is where pages are assembled into projects. Library is where Journal projects, font assets, themes, and saved materials are viewed. When something should be shared, Correspondence organizes it into Correspondents, Chapters, Acts, Scenes, Synopses, and Stories. Each user has a personal identity expressed through a Seal, fonts, emblems, stickers, color palettes, and symbol systems.
 
 Quill allows users to write pages and create expressive assets, while the Library displays saved projects, language, structured knowledge, and reusable materials. Guilds expand the same storytelling structure into communities, allowing groups to build shared spaces, shared assets, and shared histories.
 
@@ -76,7 +76,7 @@ The current implementation focus is the React web Library, Journal, and Quill fl
 
 ## Knowledge Layer
 
-Signet separates conversation from retained understanding.
+Signet And Seal separates conversation from retained understanding.
 
 Quill creates pages.
 

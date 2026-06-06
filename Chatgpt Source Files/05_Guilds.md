@@ -1,6 +1,6 @@
 # Guilds
 
-Guilds are Signet's communities.
+Guilds are Signet And Seal's communities.
 
 A Guild is a gathering place for people with shared interests.
 
@@ -77,4 +77,4 @@ These assets may be stored in the Library and reused by members.
 
 ## Product Purpose
 
-Guilds allow Signet to support community storytelling, shared identity, and collaborative creativity.
+Guilds allow Signet And Seal to support community storytelling, shared identity, and collaborative creativity.

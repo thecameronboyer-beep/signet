@@ -1,6 +1,6 @@
 # React Web First Pass Implementation
 
-This file records the active React implementation direction for Signet.
+This file records the active React implementation direction for Signet And Seal.
 
 ## Status
 
@@ -22,7 +22,7 @@ The first React pass uses:
 - React
 - TypeScript
 - lucide-react icons
-- A multi-page Vite build for the Signet shell, Journal Lab snapshot, and Quill snapshot
+- A multi-page Vite build for the Signet And Seal shell, Journal Lab snapshot, and Quill snapshot
 - Local mock data
 - Local browser storage
 - Simple typed view-state navigation
@@ -35,7 +35,7 @@ Capacitor remains the intended future Android packaging path after the web app s
 
 ## Hosted Browser Build
 
-Signet can be published as a static GitHub Pages browser build for phone testing away from the local network.
+Signet And Seal can be published as a static GitHub Pages browser build for phone testing away from the local network.
 
 The public browser URL is:
 
@@ -69,7 +69,7 @@ The page storage key was advanced to `signet.quillPages.v3` so older browser ses
 
 The first screen is the Library.
 
-Signet should feel like a slow, intentional private writing workspace.
+Signet And Seal should feel like a slow, intentional private writing workspace.
 
 The current app model is:
 
@@ -89,7 +89,7 @@ Journal Lab is currently integrated as a copied snapshot from:
 D:\Journal Lab
 ```
 
-Signet owns these wrapper files:
+Signet And Seal owns these wrapper files:
 
 ```text
 journal-lab.html
@@ -109,13 +109,13 @@ Journal Lab public runtime assets live under:
 public\journal-lab
 ```
 
-Refresh the Signet copy with:
+Refresh the Signet And Seal copy with:
 
 ```text
 npm run sync:journal-lab
 ```
 
-The upstream Journal Lab app remains `D:\Journal Lab`. Signet should not hand-edit copied Journal Lab internals unless the same change is intended to be applied upstream later.
+The upstream Journal Lab app remains `D:\Journal Lab`. Signet And Seal should not hand-edit copied Journal Lab internals unless the same change is intended to be applied upstream later.
 
 The copied Journal Lab module keeps Journal Lab's existing storage keys:
 
@@ -124,7 +124,7 @@ journal-lab.book-builder.v1
 journal-lab-book-builder
 ```
 
-Journal Lab's standalone service worker is copied as metadata/source material but is not registered in Signet.
+Journal Lab's standalone service worker is copied as metadata/source material but is not registered in Signet And Seal.
 
 The hosted Journal Lab URL is:
 
@@ -140,7 +140,7 @@ Quill is currently integrated as a copied snapshot from:
 D:\Local Font Studio
 ```
 
-Signet owns these wrapper files:
+Signet And Seal owns these wrapper files:
 
 ```text
 quill.html
@@ -160,17 +160,17 @@ Quill public runtime assets live under:
 public\assets
 ```
 
-Refresh the Signet copy with:
+Refresh the Signet And Seal copy with:
 
 ```text
 npm run sync:quill
 ```
 
-The upstream Quill app remains `D:\Local Font Studio`. Signet should not hand-edit copied Quill internals unless the same change is intended to be applied upstream later.
+The upstream Quill app remains `D:\Local Font Studio`. Signet And Seal should not hand-edit copied Quill internals unless the same change is intended to be applied upstream later.
 
 The copied Quill module keeps Quill's existing local storage keys, including `local-font-studio:*`, so future refreshes remain low-friction.
 
-Quill's standalone service worker is not registered in Signet in this pass.
+Quill's standalone service worker is not registered in Signet And Seal in this pass.
 
 ## Included Views
 
@@ -216,15 +216,15 @@ Verified in the local workspace on June 5, 2026:
 - `dist` and `docs` contain namespaced Journal Lab assets under `journal-lab`
 - Local Vite preview returns HTTP 200 for `/`, `/journal-lab.html`, `/quill.html`, and `/journal-lab/journal-lab.webmanifest`
 - Journal navigation opens `/journal-lab.html`
-- Journal Lab snapshot opens from the Signet wrapper
+- Journal Lab snapshot opens from the Signet And Seal wrapper
 - Journal Lab return control links back to `./`
 - Quill navigation still opens `/quill.html`
 - Journal Lab keeps its original storage keys: `journal-lab.book-builder.v1` and `journal-lab-book-builder`
-- The Signet Journal Lab wrapper does not register Journal Lab's standalone service worker
+- The Signet And Seal Journal Lab wrapper does not register Journal Lab's standalone service worker
 - Settings no longer lists Local Font Studio as a separate module
 - Runtime UI no longer contains fictional demo Correspondents
 - Runtime UI no longer contains seeded demo pages or demo Library assets
 
 ## Documentation Rule
 
-Any meaningful change to Signet terminology, product direction, layout, hierarchy, or implementation focus should update the relevant source files in the same work.
+Any meaningful change to Signet And Seal terminology, product direction, layout, hierarchy, or implementation focus should update the relevant source files in the same work.

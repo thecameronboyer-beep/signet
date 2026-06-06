@@ -1,6 +1,6 @@
 # Product Philosophy
 
-Signet exists because modern communication has become fast, convenient, and often disposable.
+Signet And Seal exists because modern communication has become fast, convenient, and often disposable.
 
 As communication shifted from handwritten letters to text messages, much of the personality and identity that once accompanied personal correspondence was lost.
 
@@ -10,7 +10,7 @@ Long conversations became harder to navigate.
 
 Meaningful memories became buried beneath years of chat history.
 
-Signet is built around a different idea.
+Signet And Seal is built around a different idea.
 
 Communication should feel personal.
 
@@ -62,7 +62,7 @@ Scenes are where ideas are explored.
 
 Synopses are where understanding is retained.
 
-Signet should help users keep what they learn from conversations without requiring them to expose or reread the full Dialogue.
+Signet And Seal should help users keep what they learn from conversations without requiring them to expose or reread the full Dialogue.
 
 ## The Identity Principle
 
@@ -102,11 +102,11 @@ Quill and the Library exist so users can create, store, and reuse expressive ass
 
 Communities should be able to build shared histories and shared identities.
 
-Guilds allow Signet's storytelling structure to extend beyond private relationships.
+Guilds allow Signet And Seal's storytelling structure to extend beyond private relationships.
 
 ## Guiding Statement
 
-Signet turns communication from a message stream into a living archive of identity, creativity, and shared experience.
+Signet And Seal turns communication from a message stream into a living archive of identity, creativity, and shared experience.
 
 It should preserve both the human conversation and the useful understanding that emerges from it.
 
