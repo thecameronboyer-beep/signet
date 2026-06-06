@@ -44,6 +44,12 @@ Journal Lab is integrated into Signet And Seal as a copied snapshot from:
 D:\Journal Lab
 ```
 
+Current committed snapshot in this repo:
+
+```text
+20d8541 Rebuild Journal Lab canvas UI
+```
+
 The Signet And Seal wrapper entry is:
 
 ```text

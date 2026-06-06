@@ -89,6 +89,12 @@ Journal Lab is currently integrated as a copied snapshot from:
 D:\Journal Lab
 ```
 
+Current committed snapshot in this repo:
+
+```text
+20d8541 Rebuild Journal Lab canvas UI
+```
+
 Signet And Seal owns these wrapper files:
 
 ```text
@@ -138,6 +144,12 @@ Quill is currently integrated as a copied snapshot from:
 
 ```text
 D:\Local Font Studio
+```
+
+Current committed snapshot in this repo:
+
+```text
+a04b075 Remove seal maker
 ```
 
 Signet And Seal owns these wrapper files:

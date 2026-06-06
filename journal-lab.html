@@ -23,7 +23,13 @@
     <title>Signet And Seal Journal Lab</title>
   </head>
   <body>
-    <a class="signet-journal-return" href="./" aria-label="Return to Signet And Seal">Signet And Seal</a>
+    <nav class="signet-nav signet-nav--standalone" aria-label="Signet And Seal navigation">
+      <a class="signet-nav-item signet-nav-seal" href="./" aria-label="Open Signet And Seal">
+        <span class="signet-nav-seal-mark" aria-hidden="true">S</span>
+      </a>
+      <a class="signet-nav-item" href="./quill.html">Quill</a>
+      <a class="signet-nav-item active" href="./journal-lab.html?tool=compilation" aria-current="page">Journal</a>
+    </nav>
     <div id="journal-lab-root"></div>
     <script type="module" src="/src/journalLabEntry.ts"></script>
   </body>

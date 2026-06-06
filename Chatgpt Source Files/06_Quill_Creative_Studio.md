@@ -20,6 +20,12 @@ The current Signet And Seal implementation includes Quill as a copied snapshot f
 D:\Local Font Studio
 ```
 
+Current committed snapshot in this repo:
+
+```text
+a04b075 Remove seal maker
+```
+
 The upstream Quill app remains in `D:\Local Font Studio`. Signet And Seal keeps a copied runtime under `src\modules\quill` and opens it through `quill.html`.
 
 Refresh the Signet And Seal copy with:

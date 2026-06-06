@@ -48,8 +48,14 @@ export default function App() {
     window.location.assign("./quill.html");
   }
 
-  function openJournalLabApp() {
-    window.location.assign("./journal-lab.html");
+  function openJournalLabApp(pageId?: string) {
+    const params = new URLSearchParams({ tool: "compilation" });
+
+    if (pageId) {
+      params.set("pageId", pageId);
+    }
+
+    window.location.assign(`./journal-lab.html?${params.toString()}`);
   }
 
   function handleNavChange(nextView: AppView) {
@@ -68,7 +74,7 @@ export default function App() {
 
   function openPage(pageId: string) {
     setSelectedPageId(pageId);
-    openJournalLabApp();
+    openJournalLabApp(pageId);
   }
 
   const activeView = (() => {

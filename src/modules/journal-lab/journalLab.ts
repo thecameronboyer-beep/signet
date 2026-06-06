@@ -28,6 +28,8 @@ import {
 } from "./bookBuilder/storage";
 import type { ImportedQuillPage, JournalBook, JournalChapter, JournalLabStateV1, JournalPagePlacement, JournalSection } from "./bookBuilder/types";
 
+type BookTool = "compilation" | "pages" | "book";
+
 const rootElement = document.querySelector<HTMLDivElement>("#journal-lab-root");
 
 if (!rootElement) {
@@ -44,6 +46,7 @@ let statusText = "Ready";
 let readerOpen = false;
 let zoomIndex = defaultZoomIndex;
 let draggedImportedPageId = "";
+let activeTool: BookTool = getInitialBookTool();
 
 void initialize();
 
@@ -63,10 +66,11 @@ window.addEventListener("keydown", handleKeyDown);
 async function initialize(): Promise<void> {
   const loaded = loadJournalLabState();
   state = loaded.state;
-  saveJournalLabState(state);
   statusText = loaded.migrated
     ? "Legacy journal titles migrated. Reimport Quill pages for page images."
     : "Ready";
+  applyLaunchRequest();
+  saveJournalLabState(state);
   await refreshPageImageUrls();
   render();
 }
@@ -81,71 +85,206 @@ function render(): void {
   root.innerHTML = `
     <main class="journal-app ${readerOpen ? "reader-open" : ""}">
       <header class="journal-topbar">
-        <div class="journal-brand">
-          <span>JL</span>
-          <div>
-            <p>Book Builder</p>
-            <h1>Journal Lab</h1>
-          </div>
+        <div class="journal-mark" aria-hidden="true">JL</div>
+        <strong>${escapeHtml(activePlacement ? "Page" : "Book")}</strong>
+        <div class="topbar-actions">
+          <label class="import-button">
+            <input type="file" multiple accept="${getSupportedQuillPageFileTypes()}" data-import-quill-pages />
+            <span>Import</span>
+          </label>
+          <button type="button" data-action="open-reader" ${activePlacement ? "" : "disabled"}>Reader</button>
         </div>
+      </header>
+
+      <section class="book-title-card">
         <label class="topbar-select">
           <span>Book</span>
           <select data-active-book aria-label="Active book">
             ${state.books.map((book) => `<option value="${escapeHtml(book.id)}" ${book.id === state.activeBookId ? "selected" : ""}>${escapeHtml(book.title)}</option>`).join("")}
           </select>
         </label>
-        <div class="topbar-actions">
-          <label class="import-button">
-            <input type="file" multiple accept="${getSupportedQuillPageFileTypes()}" data-import-quill-pages />
-            <span>Import Quill Pages</span>
-          </label>
-          <button type="button" data-action="open-reader" ${activePlacement ? "" : "disabled"}>Reader</button>
+        <div class="book-counts" aria-live="polite">
+          <span>${state.importedPages.length} imported</span>
+          <span>${activeBook ? getBookPlacements(activeBook).length : 0} placed</span>
         </div>
-      </header>
-
-      <section class="journal-status" aria-live="polite">
-        <strong>${escapeHtml(statusText)}</strong>
-        <span>${state.importedPages.length} imported pages</span>
-        <span>${activeBook ? getBookPlacements(activeBook).length : 0} placed pages</span>
       </section>
 
-      <section class="journal-workspace" aria-label="Journal book builder">
-        ${renderOutlinePanel(activeBook)}
-        ${renderViewer(activeBook, activePlacement, activeImportedPage)}
-        ${renderInspector(activeBook, activeSection, activeChapter, activePlacement, activeImportedPage)}
-      </section>
+      ${renderCanvas(activeBook, activePlacement, activeImportedPage)}
+      ${renderToolDock()}
+      ${renderToolSheet(activeBook, activeSection, activeChapter, activePlacement, activeImportedPage)}
 
       ${readerOpen ? renderReader(activeBook, activePlacement, activeImportedPage) : ""}
     </main>
   `;
 }
 
-function renderOutlinePanel(book: JournalBook | null): string {
+function renderCanvas(
+  book: JournalBook | null,
+  placement: JournalPagePlacement | null,
+  importedPage: ImportedQuillPage | null
+): string {
+  const placementContext = placement ? findPlacementContext(state, placement.id) : null;
+  const pageIndex = book && placement ? getBookPlacements(book).findIndex((entry) => entry.id === placement.id) + 1 : 0;
+  const pageCount = book ? getBookPlacements(book).length : 0;
+
+  return `
+    <section class="canvas-panel" aria-label="Book canvas">
+      <header class="canvas-header">
+        <div>
+          <span>${escapeHtml(placementContext?.chapter.title ?? activeToolLabel())}</span>
+          <strong>${escapeHtml(placement?.title ?? importedPage?.title ?? "Import a Quill page")}</strong>
+        </div>
+        <span>${pageIndex || 0} / ${pageCount}</span>
+      </header>
+      <div class="page-viewport" style="--page-zoom: ${zoomLevels[zoomIndex]}%;">
+        ${renderPageSurface(placement, importedPage)}
+      </div>
+      <div class="canvas-actions">
+        <button type="button" data-action="copy-active-page-text" ${importedPage?.textContent ? "" : "disabled"}>Copy Text</button>
+        <button type="button" data-action="previous-page" ${canTurnPage(-1) ? "" : "disabled"}>Previous</button>
+        <button type="button" data-action="next-page" ${canTurnPage(1) ? "" : "disabled"}>Next</button>
+      </div>
+      ${renderSelectablePageText(importedPage)}
+      <div class="zoom-controls">
+        <button type="button" data-action="zoom-out" ${zoomIndex <= 0 ? "disabled" : ""}>-</button>
+        <span>${zoomLevels[zoomIndex]}%</span>
+        <button type="button" data-action="zoom-in" ${zoomIndex >= zoomLevels.length - 1 ? "disabled" : ""}>+</button>
+        <button type="button" data-action="fit-page">Fit</button>
+      </div>
+      <p class="journal-status" aria-live="polite">${escapeHtml(statusText)}</p>
+    </section>
+  `;
+}
+
+function renderToolDock(): string {
+  return `
+    <nav class="tool-dock" aria-label="Book builder tools">
+      ${renderToolButton("compilation", "Compile")}
+      ${renderToolButton("pages", "Pages")}
+      ${renderToolButton("book", "Book")}
+    </nav>
+  `;
+}
+
+function renderToolButton(tool: BookTool, label: string): string {
+  return `
+    <button type="button" data-action="select-tool" data-tool="${tool}" class="${activeTool === tool ? "active" : ""}">
+      ${label}
+    </button>
+  `;
+}
+
+function renderToolSheet(
+  book: JournalBook | null,
+  section: JournalSection | null,
+  chapter: JournalChapter | null,
+  placement: JournalPagePlacement | null,
+  importedPage: ImportedQuillPage | null
+): string {
   if (!book) {
-    return `<aside class="panel outline-panel"><p class="empty-state">No book found.</p></aside>`;
+    return `<section class="tool-sheet"><p class="empty-state">No book found.</p></section>`;
+  }
+
+  if (activeTool === "pages") {
+    return `
+      <section class="tool-sheet" aria-label="Imported pages">
+        <header class="sheet-heading">
+          <div>
+            <span>Pages</span>
+            <strong>Imported Quill Pages</strong>
+          </div>
+          <label class="import-button sheet-import">
+            <input type="file" multiple accept="${getSupportedQuillPageFileTypes()}" data-import-quill-pages />
+            <span>Add</span>
+          </label>
+        </header>
+        <div class="imported-page-tray">
+          ${state.importedPages.length ? state.importedPages.map(renderImportedPageCard).join("") : `<p class="empty-state">Import Quill-rendered page images with optional matching text sidecars.</p>`}
+        </div>
+      </section>
+    `;
+  }
+
+  if (activeTool === "book") {
+    return `
+      <section class="tool-sheet" aria-label="Book controls">
+        <header class="sheet-heading">
+          <div>
+            <span>Book</span>
+            <strong>${escapeHtml(book.title)}</strong>
+          </div>
+          <button type="button" data-action="add-book">New</button>
+        </header>
+        ${renderBookControls(book, section, chapter, placement, importedPage)}
+      </section>
+    `;
   }
 
   return `
-    <aside class="panel outline-panel" aria-label="Book outline">
-      <div class="panel-heading">
+    <section class="tool-sheet" aria-label="Book compilation">
+      <header class="sheet-heading">
         <div>
-          <span>Outline</span>
+          <span>Compilation</span>
           <strong>${escapeHtml(book.title)}</strong>
         </div>
-        <button type="button" data-action="add-book">New</button>
-      </div>
-      <div class="outline-tree">
-        ${book.sections.map((section, sectionIndex) => renderSectionNode(section, sectionIndex)).join("")}
-      </div>
-      <div class="imported-page-tray">
-        <div class="tray-heading">
-          <span>Imported Pages</span>
-          <strong>${state.importedPages.length}</strong>
+        <div class="sheet-actions">
+          <button type="button" data-action="add-section">Section</button>
+          <button type="button" data-action="add-chapter">Chapter</button>
         </div>
-        ${state.importedPages.length ? state.importedPages.map(renderImportedPageCard).join("") : `<p class="empty-state">Import Quill-rendered page images with optional matching text sidecars.</p>`}
+      </header>
+      <div class="outline-tree">
+        ${book.sections.map((entry, sectionIndex) => renderSectionNode(entry, sectionIndex)).join("")}
       </div>
-    </aside>
+    </section>
   `;
+}
+
+function renderBookControls(
+  book: JournalBook,
+  section: JournalSection | null,
+  chapter: JournalChapter | null,
+  placement: JournalPagePlacement | null,
+  importedPage: ImportedQuillPage | null
+): string {
+  return `
+    <label class="field">
+      <span>Book title</span>
+      <input type="text" maxlength="96" value="${escapeHtml(book.title)}" data-edit-book-title />
+    </label>
+    <div class="sheet-grid">
+      <button type="button" data-action="add-section">Add Section</button>
+      <button type="button" data-action="add-chapter">Add Chapter</button>
+    </div>
+    <article class="tool-card">
+      <div class="sheet-heading compact">
+        <div>
+          <span>Selected</span>
+          <strong>${escapeHtml(getSelectionLabel(section, chapter, placement, importedPage))}</strong>
+        </div>
+      </div>
+      ${renderSelectedControls(section, chapter, placement)}
+    </article>
+    <article class="tool-card">
+      <div class="sheet-heading compact">
+        <div>
+          <span>Import</span>
+          <strong>${escapeHtml(importedPage?.title ?? "None")}</strong>
+        </div>
+      </div>
+      ${renderImportedPageDetails(importedPage)}
+    </article>
+    <button class="danger-button" type="button" data-action="delete-book" ${state.books.length <= 1 ? "disabled" : ""}>Delete Book</button>
+  `;
+}
+
+function activeToolLabel(): string {
+  if (activeTool === "pages") {
+    return "Imported pages";
+  }
+  if (activeTool === "book") {
+    return "Book controls";
+  }
+  return "Compilation";
 }
 
 function renderSectionNode(section: JournalSection, sectionIndex: number): string {
@@ -233,49 +372,12 @@ function renderImportedPageCard(page: ImportedQuillPage): string {
   `;
 }
 
-function renderViewer(
-  book: JournalBook | null,
-  placement: JournalPagePlacement | null,
-  importedPage: ImportedQuillPage | null
-): string {
-  const placementContext = placement ? findPlacementContext(state, placement.id) : null;
-  const pageIndex = book && placement ? getBookPlacements(book).findIndex((entry) => entry.id === placement.id) + 1 : 0;
-  const pageCount = book ? getBookPlacements(book).length : 0;
-
-  return `
-    <section class="viewer-panel" aria-label="Book viewer">
-      <div class="viewer-toolbar">
-        <div class="viewer-title">
-          <span>${escapeHtml(placementContext?.chapter.title ?? "No page selected")}</span>
-          <strong>${escapeHtml(placement?.title ?? importedPage?.title ?? "Import a Quill page")}</strong>
-        </div>
-        <div class="viewer-controls">
-          <button type="button" data-action="copy-active-page-text" ${importedPage?.textContent ? "" : "disabled"}>Copy Text</button>
-          <button type="button" data-action="previous-page" ${canTurnPage(-1) ? "" : "disabled"}>Previous</button>
-          <span>${pageIndex || 0} / ${pageCount}</span>
-          <button type="button" data-action="next-page" ${canTurnPage(1) ? "" : "disabled"}>Next</button>
-        </div>
-      </div>
-      <div class="page-viewport" style="--page-zoom: ${zoomLevels[zoomIndex]}%;">
-        ${renderPageSurface(placement, importedPage)}
-      </div>
-      ${renderSelectablePageText(importedPage)}
-      <div class="zoom-controls">
-        <button type="button" data-action="zoom-out" ${zoomIndex <= 0 ? "disabled" : ""}>-</button>
-        <span>${zoomLevels[zoomIndex]}%</span>
-        <button type="button" data-action="zoom-in" ${zoomIndex >= zoomLevels.length - 1 ? "disabled" : ""}>+</button>
-        <button type="button" data-action="fit-page">Fit</button>
-      </div>
-    </section>
-  `;
-}
-
 function renderPageSurface(placement: JournalPagePlacement | null, importedPage: ImportedQuillPage | null): string {
   if (!placement || !importedPage) {
     return `
       <div class="empty-page">
         <strong>No placed page selected</strong>
-        <span>Import pages from Quill, then place one into the outline.</span>
+        <span>Import pages from Quill, then place one into the compilation.</span>
       </div>
     `;
   }
@@ -317,56 +419,6 @@ function renderSelectablePageText(importedPage: ImportedQuillPage | null): strin
   `;
 }
 
-function renderInspector(
-  book: JournalBook | null,
-  section: JournalSection | null,
-  chapter: JournalChapter | null,
-  placement: JournalPagePlacement | null,
-  importedPage: ImportedQuillPage | null
-): string {
-  return `
-    <aside class="panel inspector-panel" aria-label="Structure controls">
-      <article class="inspector-card">
-        <div class="panel-heading">
-          <div>
-            <span>Book</span>
-            <strong>${escapeHtml(book?.title ?? "No book")}</strong>
-          </div>
-          <button type="button" data-action="delete-book" ${state.books.length <= 1 ? "disabled" : ""}>Delete</button>
-        </div>
-        <label class="field">
-          <span>Book title</span>
-          <input type="text" maxlength="96" value="${escapeHtml(book?.title ?? "")}" data-edit-book-title />
-        </label>
-        <div class="button-grid">
-          <button type="button" data-action="add-section">Add Section</button>
-          <button type="button" data-action="add-chapter">Add Chapter</button>
-        </div>
-      </article>
-
-      <article class="inspector-card">
-        <div class="panel-heading">
-          <div>
-            <span>Selected Structure</span>
-            <strong>${escapeHtml(getSelectionLabel(section, chapter, placement, importedPage))}</strong>
-          </div>
-        </div>
-        ${renderSelectedControls(section, chapter, placement)}
-      </article>
-
-      <article class="inspector-card">
-        <div class="panel-heading">
-          <div>
-            <span>Selected Import</span>
-            <strong>${escapeHtml(importedPage?.title ?? "None")}</strong>
-          </div>
-        </div>
-        ${renderImportedPageDetails(importedPage)}
-      </article>
-    </aside>
-  `;
-}
-
 function renderSelectedControls(
   section: JournalSection | null,
   chapter: JournalChapter | null,
@@ -375,7 +427,7 @@ function renderSelectedControls(
   if (placement) {
     return `
       <label class="field">
-        <span>Outline page title</span>
+        <span>Page title</span>
         <input type="text" maxlength="96" value="${escapeHtml(placement.title)}" data-edit-placement-title data-placement-id="${escapeHtml(placement.id)}" />
       </label>
       <button class="danger-button" type="button" data-action="delete-placement" data-placement-id="${escapeHtml(placement.id)}">Remove From Book</button>
@@ -481,6 +533,9 @@ function handleClick(event: MouseEvent): void {
   event.preventDefault();
 
   switch (action) {
+    case "select-tool":
+      selectTool(actionElement.dataset.tool ?? "");
+      return;
     case "add-book":
       addBook();
       return;
@@ -1032,6 +1087,115 @@ function selectImportedPage(importedPageId: string): void {
     ...state,
     activeImportedPageId: importedPage.id
   }, `${importedPage.title} selected.`);
+}
+
+function getInitialBookTool(): BookTool {
+  const params = new URLSearchParams(window.location.search);
+  return normalizeBookTool(params.get("tool") ?? params.get("view")) ?? "compilation";
+}
+
+function applyLaunchRequest(): void {
+  const params = new URLSearchParams(window.location.search);
+  const tool = normalizeBookTool(params.get("tool") ?? params.get("view"));
+
+  if (tool) {
+    activeTool = tool;
+  }
+
+  const placementId = params.get("placementId") ?? params.get("placement");
+  if (placementId && selectLaunchPlacement(placementId)) {
+    return;
+  }
+
+  const importedPageId = params.get("importedPageId") ?? params.get("pageId") ?? params.get("page");
+  if (importedPageId && selectLaunchImportedPage(importedPageId)) {
+    return;
+  }
+
+  if (tool === "compilation") {
+    setStatus("Compilation ready.");
+  }
+}
+
+function normalizeBookTool(value: string | null | undefined): BookTool | null {
+  switch (value?.trim().toLowerCase()) {
+    case "book":
+      return "book";
+    case "page":
+    case "pages":
+      return "pages";
+    case "compile":
+    case "compilation":
+    case "outline":
+      return "compilation";
+    default:
+      return null;
+  }
+}
+
+function selectLaunchPlacement(placementId: string): boolean {
+  const context = findPlacementContext(state, placementId);
+  if (!context) {
+    return false;
+  }
+
+  state = normalizeJournalLabState({
+    ...state,
+    activeBookId: context.book.id,
+    activeSectionId: context.section.id,
+    activeChapterId: context.chapter.id,
+    activePlacementId: context.placement.id,
+    activeImportedPageId: context.placement.importedPageId
+  });
+  activeTool = "compilation";
+  setStatus(`${context.placement.title} opened in Compilation.`);
+  return true;
+}
+
+function selectLaunchImportedPage(importedPageId: string): boolean {
+  const placementContext = findPlacementContextByImportedPageId(importedPageId);
+  if (placementContext) {
+    return selectLaunchPlacement(placementContext.placement.id);
+  }
+
+  const importedPage = getImportedPageById(state, importedPageId);
+  if (!importedPage) {
+    return false;
+  }
+
+  state = normalizeJournalLabState({
+    ...state,
+    activeImportedPageId: importedPage.id,
+    activePlacementId: ""
+  });
+  activeTool = "compilation";
+  setStatus(`${importedPage.title} selected. Place it into the book to compile it.`);
+  return true;
+}
+
+function findPlacementContextByImportedPageId(importedPageId: string): ReturnType<typeof findPlacementContext> {
+  for (const book of state.books) {
+    for (const section of book.sections) {
+      for (const chapter of section.chapters) {
+        const placement = chapter.pages.find((entry) => entry.importedPageId === importedPageId);
+        if (placement) {
+          return findPlacementContext(state, placement.id);
+        }
+      }
+    }
+  }
+
+  return null;
+}
+
+function selectTool(tool: string): void {
+  const normalizedTool = normalizeBookTool(tool);
+  if (!normalizedTool) {
+    return;
+  }
+
+  activeTool = normalizedTool;
+  render();
 }
 
 function updateActiveBookTitle(value: string): void {
